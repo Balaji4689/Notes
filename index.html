@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML &amp; CSS — Complete Interview Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f14;--surface:#151820;--surface2:#1c2030;--border:#252a3a;--border2:#2e3550;
+    --green:#00d084;--green-dim:#00d08422;--green-text:#00ff9d;
+    --amber:#f5a623;--amber-dim:#f5a62318;
+    --blue:#4a9eff;--blue-dim:#4a9eff18;
+    --red:#ff5c5c;--red-dim:#ff5c5c18;
+    --purple:#a78bfa;--purple-dim:#a78bfa18;
+    --teal:#2dd4bf;--teal-dim:#2dd4bf18;
+    --orange:#fb923c;--orange-dim:#fb923c18;
+    --text:#e4e8f0;--text2:#8b92a8;--text3:#555e78;
+    --mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;}
+  .wrapper{display:flex;min-height:100vh;}
+
+  /* NAV */
+  nav{width:265px;min-width:265px;background:var(--surface);border-right:1px solid var(--border);padding:2rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+  nav .logo{padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem;}
+  nav .logo h1{font-size:13px;font-family:var(--mono);color:var(--orange);font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+  nav .logo p{font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:3px;}
+  nav ul{list-style:none;padding:0 .75rem;}
+  nav ul li a{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:13px;color:var(--text2);transition:all .15s;font-family:var(--mono);}
+  nav ul li a:hover{background:var(--surface2);color:var(--text);}
+  nav ul li a .dot{width:6px;height:6px;border-radius:50%;background:var(--border2);flex-shrink:0;}
+  nav ul li a.active{background:var(--orange-dim);color:var(--orange);}
+  nav ul li a.active .dot{background:var(--orange);}
+  nav .nav-group{font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:.12em;padding:1rem 1.5rem .4rem;}
+
+  /* MAIN */
+  main{flex:1;padding:3rem 4rem;max-width:920px;}
+  section{margin-bottom:5rem;scroll-margin-top:2rem;}
+
+  .section-tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:.75rem;}
+  .tag-green {background:var(--green-dim); color:var(--green-text);}
+  .tag-amber {background:var(--amber-dim); color:var(--amber);}
+  .tag-blue  {background:var(--blue-dim);  color:var(--blue);}
+  .tag-red   {background:var(--red-dim);   color:var(--red);}
+  .tag-purple{background:var(--purple-dim);color:var(--purple);}
+  .tag-teal  {background:var(--teal-dim);  color:var(--teal);}
+  .tag-orange{background:var(--orange-dim);color:var(--orange);}
+
+  h2{font-size:26px;font-weight:600;color:var(--text);margin-bottom:.25rem;letter-spacing:-.02em;}
+  h3{font-size:16px;font-weight:500;color:var(--text);margin:1.75rem 0 .75rem;display:flex;align-items:center;gap:8px;}
+  h3::before{content:'';display:block;width:3px;height:16px;background:var(--orange);border-radius:2px;flex-shrink:0;}
+  .section-intro{color:var(--text2);font-size:14px;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+
+  /* CARDS */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1rem;}
+  .card-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:.6rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .badge{font-size:10px;font-family:var(--mono);padding:2px 7px;border-radius:4px;}
+  .badge-g{background:var(--green-dim);color:var(--green-text);}
+  .badge-a{background:var(--amber-dim);color:var(--amber);}
+  .badge-r{background:var(--red-dim);  color:var(--red);}
+  .badge-b{background:var(--blue-dim); color:var(--blue);}
+  .badge-p{background:var(--purple-dim);color:var(--purple);}
+  .badge-o{background:var(--orange-dim);color:var(--orange);}
+
+  ul.notes{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px;}
+  ul.notes li{font-size:13.5px;color:var(--text2);padding-left:16px;position:relative;line-height:1.65;}
+  ul.notes li::before{content:'→';position:absolute;left:0;color:var(--text3);font-size:11px;top:3px;}
+  ul.notes li strong{color:var(--text);font-weight:500;}
+  ul.notes li code{font-family:var(--mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;color:var(--orange);}
+
+  /* CODE */
+  .code-wrap{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;margin:1rem 0;overflow:hidden;}
+  .code-label{font-family:var(--mono);font-size:10px;color:var(--text3);padding:8px 14px 6px;border-bottom:1px solid var(--border);letter-spacing:.08em;text-transform:uppercase;}
+  pre{font-family:var(--mono);font-size:12.5px;color:#c9d1e0;padding:1rem 1.25rem;overflow-x:auto;line-height:1.7;white-space:pre;}
+  .kw {color:#569cd6;}.fn{color:#dcdcaa;}.str{color:#ce9178;}.num{color:#b5cea8;}
+  .cmt{color:#6a9955;font-style:italic;}.tag{color:#4ec9b0;}.attr{color:#9cdcfe;}.val{color:#ce9178;}
+  .prop{color:#9cdcfe;}.css-val{color:#ce9178;}.css-num{color:#b5cea8;}.sel{color:#dcdcaa;}
+
+  /* TABLE */
+  .compare-table{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0;}
+  .compare-table th{text-align:left;padding:10px 14px;font-family:var(--mono);font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border2);background:var(--surface2);}
+  .compare-table td{padding:9px 14px;color:var(--text2);border-bottom:1px solid var(--border);vertical-align:top;}
+  .compare-table td:first-child{color:var(--text);font-weight:500;}
+  .compare-table td code{font-family:var(--mono);font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;color:var(--orange);}
+  .compare-table tr:last-child td{border-bottom:none;}
+
+  /* GRID */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+  @media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr;}main{padding:2rem 1.5rem;}nav{display:none;}}
+
+  /* HIGHLIGHT */
+  .highlight-box{border-left:3px solid var(--amber);background:var(--amber-dim);border-radius:0 8px 8px 0;padding:10px 16px;font-size:13px;color:var(--amber);margin:1rem 0;line-height:1.6;}
+  .highlight-box.blue  {border-color:var(--blue);  background:var(--blue-dim);  color:var(--blue);}
+  .highlight-box.green {border-color:var(--green); background:var(--green-dim); color:var(--green-text);}
+  .highlight-box.orange{border-color:var(--orange);background:var(--orange-dim);color:var(--orange);}
+  .highlight-box.teal  {border-color:var(--teal);  background:var(--teal-dim);  color:var(--teal);}
+
+  /* HERO */
+  .hero{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem 2.5rem;margin-bottom:3rem;display:flex;align-items:flex-start;gap:2rem;}
+  .hero-icon{font-size:40px;line-height:1;flex-shrink:0;}
+  .hero h1{font-size:32px;font-weight:600;letter-spacing:-.03em;color:var(--text);margin-bottom:6px;}
+  .hero h1 span{color:var(--orange);}
+  .hero p{font-size:14px;color:var(--text2);line-height:1.6;max-width:520px;}
+  .hero-meta{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;}
+  .hero-meta span{font-family:var(--mono);font-size:11px;color:var(--text3);background:var(--surface2);padding:4px 10px;border-radius:4px;border:1px solid var(--border);}
+
+  /* BOX MODEL VISUAL */
+  .box-model{display:flex;align-items:center;justify-content:center;margin:1.5rem 0;}
+  .bm-margin{background:#2a1f0a;border:2px dashed var(--amber);padding:16px;border-radius:8px;text-align:center;}
+  .bm-border{background:#1a2530;border:2px solid var(--blue);padding:16px;border-radius:6px;}
+  .bm-padding{background:#12201a;border:2px dashed var(--green);padding:16px;border-radius:4px;}
+  .bm-content{background:var(--surface2);border:1px solid var(--border2);padding:12px 24px;border-radius:3px;font-family:var(--mono);font-size:12px;color:var(--text2);}
+  .bm-label{font-family:var(--mono);font-size:10px;color:var(--text3);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;}
+
+  /* FLOW */
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:1rem 0;}
+  .flow-box{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:6px 12px;font-family:var(--mono);font-size:12px;color:var(--orange);}
+  .flow-arrow{color:var(--text3);font-size:13px;}
+
+  /* SPECIFICITY */
+  .spec-row{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;color:var(--text2);}
+  .spec-box{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:4px;font-weight:500;}
+  .spec-inline{background:#2a1f0a;color:var(--amber);}
+  .spec-id    {background:#1a2025;color:var(--red);}
+  .spec-class {background:#1a2030;color:var(--blue);}
+  .spec-el    {background:#12201a;color:var(--green-text);}
+
+  a{color:var(--orange);text-decoration:none;}a:hover{text-decoration:underline;}
+  ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="logo"><h1>HTML &amp; CSS Notes</h1><p>// interview prep 2026</p></div>
+
+  <div class="nav-group">HTML Foundations</div>
+  <ul>
+    <li><a href="#intro"><span class="dot"></span>Intro &amp; History</a></li>
+    <li><a href="#structure"><span class="dot"></span>Document Structure</a></li>
+    <li><a href="#tags"><span class="dot"></span>Tags, Elements &amp; Attributes</a></li>
+    <li><a href="#text"><span class="dot"></span>Text Formatting Tags</a></li>
+    <li><a href="#semantic"><span class="dot"></span>Semantic HTML5 Tags</a></li>
+    <li><a href="#lists"><span class="dot"></span>Lists</a></li>
+    <li><a href="#links"><span class="dot"></span>Links &amp; Navigation</a></li>
+    <li><a href="#media"><span class="dot"></span>Images, Audio &amp; Video</a></li>
+    <li><a href="#tables"><span class="dot"></span>Tables</a></li>
+    <li><a href="#forms"><span class="dot"></span>Forms &amp; Inputs</a></li>
+    <li><a href="#misc"><span class="dot"></span>iframe, details, storage</a></li>
+  </ul>
+
+  <div class="nav-group">CSS Foundations</div>
+  <ul>
+    <li><a href="#css-intro"><span class="dot"></span>What is CSS &amp; Types</a></li>
+    <li><a href="#selectors"><span class="dot"></span>Selectors &amp; Specificity</a></li>
+    <li><a href="#colors"><span class="dot"></span>Colors &amp; Units</a></li>
+    <li><a href="#text-css"><span class="dot"></span>Text &amp; Font Styling</a></li>
+    <li><a href="#backgrounds"><span class="dot"></span>Backgrounds</a></li>
+    <li><a href="#boxmodel"><span class="dot"></span>Box Model</a></li>
+    <li><a href="#display"><span class="dot"></span>Display Property</a></li>
+    <li><a href="#positioning"><span class="dot"></span>Positioning</a></li>
+  </ul>
+
+  <div class="nav-group">CSS Layout</div>
+  <ul>
+    <li><a href="#flexbox"><span class="dot"></span>Flexbox</a></li>
+    <li><a href="#grid"><span class="dot"></span>CSS Grid</a></li>
+    <li><a href="#responsive"><span class="dot"></span>Responsive &amp; Media Queries</a></li>
+  </ul>
+
+  <div class="nav-group">CSS Advanced</div>
+  <ul>
+    <li><a href="#pseudo"><span class="dot"></span>Pseudo-classes &amp; Elements</a></li>
+    <li><a href="#transitions"><span class="dot"></span>Transitions &amp; Animations</a></li>
+    <li><a href="#variables"><span class="dot"></span>CSS Variables</a></li>
+    <li><a href="#hotqs"><span class="dot"></span>Hot Interview Qs</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-icon">🎨</div>
+    <div>
+      <h1>HTML &amp; <span>CSS</span> Complete Notes</h1>
+      <p>Full interview preparation — HTML5 structure, semantic tags, forms, tables, all CSS properties, flexbox, grid, responsive design, animations, and 2026 hot questions.</p>
+      <div class="hero-meta"><span>HTML5</span><span>CSS3</span><span>All levels</span><span>Updated 2026</span><span>Interview-focused</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ 01 INTRO ═══ -->
+  <section id="intro">
+    <div class="section-tag tag-orange">01 — Introduction</div>
+    <h2>HTML — Introduction &amp; History</h2>
+    <p class="section-intro">The absolute basics — always asked as openers.</p>
+
+    <div class="card">
+      <div class="card-title">What is HTML? <span class="badge badge-g">must know</span></div>
+      <ul class="notes">
+        <li><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong></li>
+        <li>Standard markup language used to create and structure web pages</li>
+        <li>Describes the structure of a webpage using <strong>elements/tags</strong></li>
+        <li>HTML is the <strong>backbone</strong> of every website — CSS adds styling, JavaScript adds interactivity</li>
+        <li>Created by <strong>Tim Berners-Lee in 1991</strong></li>
+        <li>Current version: <strong>HTML5</strong> (major update introducing semantic tags, video/audio, canvas, local storage)</li>
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Is HTML case-sensitive?</div>
+        <ul class="notes">
+          <li><strong>No</strong> — HTML tags are NOT case-sensitive</li>
+          <li><code>&lt;P&gt;</code> and <code>&lt;p&gt;</code> are treated the same</li>
+          <li>Best practice: always use <strong>lowercase</strong> tags</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">HTML vs XHTML</div>
+        <ul class="notes">
+          <li><strong>HTML</strong>: lenient, forgiving, not case-sensitive</li>
+          <li><strong>XHTML</strong>: strict XML-based, all tags must be closed, lowercase required</li>
+          <li>HTML5 is the modern standard — use it</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02 STRUCTURE ═══ -->
+  <section id="structure">
+    <div class="section-tag tag-orange">02 — Document Structure</div>
+    <h2>Basic HTML Document Structure</h2>
+    <p class="section-intro">The skeleton of every HTML page — know every line and why it's there.</p>
+
+    <div class="code-wrap"><div class="code-label">html — boilerplate</div>
+<pre><span class="tag">&lt;!DOCTYPE html&gt;</span>          <span class="cmt">&lt;!-- Tells browser: this is HTML5 --&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>           <span class="cmt">&lt;!-- Root element; lang for accessibility/SEO --&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>                         <span class="cmt">&lt;!-- character encoding --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"Page description for SEO"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>                     <span class="cmt">&lt;!-- browser tab title --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>        <span class="cmt">&lt;!-- external CSS --&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="cmt">&lt;!-- All visible content goes here --&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre></div>
+
+    <h3>Meta Tags &amp; Their Importance</h3>
+    <div class="card">
+      <div class="card-title">Why meta tags matter <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li><strong>SEO</strong> — meta description helps search engines index your page correctly</li>
+        <li><strong>Viewport meta</strong> — makes site responsive on mobile devices (essential)</li>
+        <li><strong>charset</strong> — ensures correct character rendering (UTF-8 supports all languages)</li>
+        <li><strong>Social sharing</strong> — Open Graph meta tags (<code>og:title</code>, <code>og:image</code>) control how links appear on Facebook/Twitter</li>
+        <li><strong>Browser understanding</strong> — tells browser about page language, author, robots (index/noindex)</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap"><div class="code-label">html — useful meta tags</div>
+<pre><span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"About this page"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"keywords"</span>    <span class="attr">content</span>=<span class="val">"html, css, web"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"author"</span>      <span class="attr">content</span>=<span class="val">"Your Name"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"robots"</span>      <span class="attr">content</span>=<span class="val">"index, follow"</span><span class="tag">&gt;</span>
+<span class="cmt">&lt;!-- Open Graph (Social Sharing) --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:title"</span>       <span class="attr">content</span>=<span class="val">"Page Title"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:description"</span>  <span class="attr">content</span>=<span class="val">"Description"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:image"</span>        <span class="attr">content</span>=<span class="val">"image.jpg"</span><span class="tag">&gt;</span></pre></div>
+  </section>
+
+  <!-- ═══ 03 TAGS ═══ -->
+  <section id="tags">
+    <div class="section-tag tag-orange">03 — Tags, Elements &amp; Attributes</div>
+    <h2>Tags, Elements &amp; Attributes</h2>
+    <p class="section-intro">Core building blocks of HTML — know the terminology cold.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Tags vs Elements</div>
+        <ul class="notes">
+          <li><strong>Tag</strong>: keyword inside angle brackets — <code>&lt;p&gt;</code></li>
+          <li><strong>Element</strong>: Opening tag + Content + Closing tag</li>
+          <li><strong>Self-closing tag</strong>: no closing tag needed — <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code></li>
+          <li><strong>Nested elements</strong>: elements inside other elements</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Block vs Inline elements <span class="badge badge-a">frequently asked</span></div>
+        <ul class="notes">
+          <li><strong>Block elements</strong>: take full width of page; start on new line</li>
+          <li>Examples: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;form&gt;</code></li>
+          <li><strong>Inline elements</strong>: take only needed width; don't force new line</li>
+          <li>Examples: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Common HTML Attributes</h3>
+    <table class="compare-table">
+      <thead><tr><th>Attribute</th><th>Used On</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>Any element</td><td>Unique identifier — one per page per id</td></tr>
+        <tr><td><code>class</code></td><td>Any element</td><td>Reusable group identifier — many elements can share</td></tr>
+        <tr><td><code>style</code></td><td>Any element</td><td>Inline CSS styling</td></tr>
+        <tr><td><code>title</code></td><td>Any element</td><td>Tooltip text on hover</td></tr>
+        <tr><td><code>hidden</code></td><td>Any element</td><td>Hides the element from the page</td></tr>
+        <tr><td><code>href</code></td><td><code>&lt;a&gt;</code>, <code>&lt;link&gt;</code></td><td>URL destination</td></tr>
+        <tr><td><code>src</code></td><td><code>&lt;img&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code></td><td>Resource path</td></tr>
+        <tr><td><code>alt</code></td><td><code>&lt;img&gt;</code></td><td>Alternate text (accessibility + SEO)</td></tr>
+        <tr><td><code>target</code></td><td><code>&lt;a&gt;</code></td><td>Where to open the link</td></tr>
+        <tr><td><code>type</code></td><td><code>&lt;input&gt;</code>, <code>&lt;button&gt;</code></td><td>Input type or button behavior</td></tr>
+        <tr><td><code>name</code></td><td><code>&lt;input&gt;</code>, <code>&lt;form&gt;</code></td><td>Key for form data submission</td></tr>
+        <tr><td><code>placeholder</code></td><td><code>&lt;input&gt;</code></td><td>Hint text inside input</td></tr>
+        <tr><td><code>disabled</code></td><td>Form elements</td><td>Disables interaction</td></tr>
+        <tr><td><code>required</code></td><td>Form elements</td><td>Makes field mandatory</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ 04 TEXT ═══ -->
+  <section id="text">
+    <div class="section-tag tag-orange">04 — Text Formatting Tags</div>
+    <h2>HTML Text Formatting</h2>
+    <p class="section-intro">Tags that format, structure, and add meaning to text content.</p>
+
+    <table class="compare-table">
+      <thead><tr><th>Tag</th><th>Purpose</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Headings — h1 largest, h6 smallest</td><td>Block</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Paragraph text</td><td>Block</td></tr>
+        <tr><td><code>&lt;br&gt;</code></td><td>Line break (self-closing)</td><td>Inline</td></tr>
+        <tr><td><code>&lt;hr&gt;</code></td><td>Horizontal rule / divider line</td><td>Block</td></tr>
+        <tr><td><code>&lt;b&gt;</code></td><td>Bold text — visual only, no semantic meaning</td><td>Inline</td></tr>
+        <tr><td><code>&lt;strong&gt;</code></td><td>Bold + semantically important text (screen readers emphasize)</td><td>Inline</td></tr>
+        <tr><td><code>&lt;i&gt;</code></td><td>Italic text — visual only</td><td>Inline</td></tr>
+        <tr><td><code>&lt;em&gt;</code></td><td>Italic + emphasized text (semantic)</td><td>Inline</td></tr>
+        <tr><td><code>&lt;u&gt;</code></td><td>Underlined text</td><td>Inline</td></tr>
+        <tr><td><code>&lt;s&gt;</code></td><td>Strikethrough — outdated/deleted text</td><td>Inline</td></tr>
+        <tr><td><code>&lt;small&gt;</code></td><td>Smaller text (fine print)</td><td>Inline</td></tr>
+        <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted/marked text</td><td>Inline</td></tr>
+        <tr><td><code>&lt;sub&gt;</code></td><td>Subscript — H₂O</td><td>Inline</td></tr>
+        <tr><td><code>&lt;sup&gt;</code></td><td>Superscript — x²</td><td>Inline</td></tr>
+        <tr><td><code>&lt;pre&gt;</code></td><td>Preformatted text — preserves whitespace and line breaks</td><td>Block</td></tr>
+        <tr><td><code>&lt;code&gt;</code></td><td>Inline code snippet</td><td>Inline</td></tr>
+        <tr><td><code>&lt;blockquote&gt;</code></td><td>Long quotation, indented by default</td><td>Block</td></tr>
+        <tr><td><code>&lt;q&gt;</code></td><td>Short inline quotation with automatic quote marks</td><td>Inline</td></tr>
+        <tr><td><code>&lt;abbr&gt;</code></td><td>Abbreviation with tooltip on hover</td><td>Inline</td></tr>
+        <tr><td><code>&lt;span&gt;</code></td><td>Generic inline container — style with CSS</td><td>Inline</td></tr>
+        <tr><td><code>&lt;div&gt;</code></td><td>Generic block container — layout and grouping</td><td>Block</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box orange">💡 <strong>&lt;b&gt; vs &lt;strong&gt;</strong> and <strong>&lt;i&gt; vs &lt;em&gt;</strong>: Both look the same visually, but &lt;strong&gt; and &lt;em&gt; carry semantic meaning — screen readers will stress them. Prefer &lt;strong&gt; and &lt;em&gt; for accessibility.</div>
+  </section>
+
+  <!-- ═══ 05 SEMANTIC ═══ -->
+  <section id="semantic">
+    <div class="section-tag tag-green">05 — Semantic HTML5</div>
+    <h2>Semantic HTML5 Elements</h2>
+    <p class="section-intro">Elements that clearly describe their meaning — critical for SEO and accessibility interviews.</p>
+
+    <div class="card">
+      <div class="card-title">What are Semantic Elements? <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li>HTML tags that <strong>clearly describe their meaning and purpose</strong> to browsers, developers, and assistive technologies</li>
+        <li>Non-semantic: <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code> — tell you nothing about content</li>
+        <li>Semantic: <code>&lt;header&gt;</code>, <code>&lt;article&gt;</code> — clearly describe what's inside</li>
+        <li>Introduced in HTML5 to replace overuse of <code>&lt;div&gt;</code> with meaningful structure</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Why Semantic HTML matters</div>
+      <ul class="notes">
+        <li><strong>SEO</strong> — search engines understand page structure better; content in <code>&lt;article&gt;</code> is valued more than content in generic <code>&lt;div&gt;</code></li>
+        <li><strong>Accessibility</strong> — screen readers navigate by landmark elements (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;header&gt;</code>)</li>
+        <li><strong>Readability</strong> — developers understand code structure at a glance</li>
+        <li><strong>Maintenance</strong> — semantic code is easier to update and debug</li>
+      </ul>
+    </div>
+
+    <table class="compare-table">
+      <thead><tr><th>Tag</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;header&gt;</code></td><td>Top section of page or a section — logo, nav, headings</td></tr>
+        <tr><td><code>&lt;nav&gt;</code></td><td>Navigation links — menus, breadcrumbs</td></tr>
+        <tr><td><code>&lt;main&gt;</code></td><td>Primary content of the page — only one per page</td></tr>
+        <tr><td><code>&lt;section&gt;</code></td><td>Thematic grouping of content with a heading</td></tr>
+        <tr><td><code>&lt;article&gt;</code></td><td>Independent, self-contained content (blog post, news article, card)</td></tr>
+        <tr><td><code>&lt;aside&gt;</code></td><td>Sidebar content — related but not main (ads, tips, related links)</td></tr>
+        <tr><td><code>&lt;footer&gt;</code></td><td>Bottom section — copyright, contact, links</td></tr>
+        <tr><td><code>&lt;figure&gt;</code></td><td>Self-contained media (image + caption)</td></tr>
+        <tr><td><code>&lt;figcaption&gt;</code></td><td>Caption for a <code>&lt;figure&gt;</code> element</td></tr>
+        <tr><td><code>&lt;time&gt;</code></td><td>Machine-readable date/time: <code>&lt;time datetime="2026-05-29"&gt;</code></td></tr>
+        <tr><td><code>&lt;address&gt;</code></td><td>Contact information for the nearest article/body</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ 06 LISTS ═══ -->
+  <section id="lists">
+    <div class="section-tag tag-orange">06 — Lists</div>
+    <h2>HTML Lists</h2>
+
+    <div class="code-wrap"><div class="code-label">html — all list types</div>
+<pre><span class="cmt">&lt;!-- Ordered List (numbered) --&gt;</span>
+<span class="tag">&lt;ol</span> <span class="attr">type</span>=<span class="val">"A"</span> <span class="attr">start</span>=<span class="val">"3"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li&gt;</span>HTML<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>CSS<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>JavaScript<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="cmt">&lt;!-- Unordered List (bullets) --&gt;</span>
+<span class="tag">&lt;ul</span> <span class="attr">type</span>=<span class="val">"circle"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Apple<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Mango<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="cmt">&lt;!-- Description List --&gt;</span>
+<span class="tag">&lt;dl&gt;</span>
+  <span class="tag">&lt;dt&gt;</span>HTML<span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span>HyperText Markup Language<span class="tag">&lt;/dd&gt;</span>
+<span class="tag">&lt;/dl&gt;</span>
+
+<span class="cmt">&lt;!-- Nested List --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Frontend
+    <span class="tag">&lt;ul&gt;</span>
+      <span class="tag">&lt;li&gt;</span>HTML<span class="tag">&lt;/li&gt;</span>
+      <span class="tag">&lt;li&gt;</span>CSS<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;/ul&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></pre></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><code>&lt;ol&gt;</code> type attribute</div>
+        <table class="compare-table" style="margin:0;">
+          <thead><tr><th>type</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>1, 2, 3 (default)</td></tr>
+            <tr><td><code>A</code></td><td>A, B, C</td></tr>
+            <tr><td><code>a</code></td><td>a, b, c</td></tr>
+            <tr><td><code>I</code></td><td>I, II, III</td></tr>
+            <tr><td><code>i</code></td><td>i, ii, iii</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title"><code>&lt;ul&gt;</code> type attribute</div>
+        <table class="compare-table" style="margin:0;">
+          <thead><tr><th>type</th><th>Symbol</th></tr></thead>
+          <tbody>
+            <tr><td><code>disc</code></td><td>● (default)</td></tr>
+            <tr><td><code>circle</code></td><td>○</td></tr>
+            <tr><td><code>square</code></td><td>■</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 07 LINKS ═══ -->
+  <section id="links">
+    <div class="section-tag tag-orange">07 — Links &amp; Navigation</div>
+    <h2>Links &amp; Navigation</h2>
+
+    <div class="code-wrap"><div class="code-label">html — anchor tag</div>
+<pre><span class="cmt">&lt;!-- External link (absolute URL) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://www.example.com"</span> <span class="attr">target</span>=<span class="val">"_blank"</span><span class="tag">&gt;</span>Visit Example<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Internal link (relative URL) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"about.html"</span><span class="tag">&gt;</span>About Us<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Same-page anchor (jump to id) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#contact"</span><span class="tag">&gt;</span>Go to Contact<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Email link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"mailto:example@gmail.com"</span><span class="tag">&gt;</span>Send Email<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Phone link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"tel:+919876543210"</span><span class="tag">&gt;</span>Call Us<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Download link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"file.pdf"</span> <span class="attr">download</span><span class="tag">&gt;</span>Download PDF<span class="tag">&lt;/a&gt;</span></pre></div>
+
+    <table class="compare-table">
+      <thead><tr><th>target value</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>_self</code></td><td>Opens in same tab (default)</td></tr>
+        <tr><td><code>_blank</code></td><td>Opens in a new tab</td></tr>
+        <tr><td><code>_parent</code></td><td>Opens in parent frame</td></tr>
+        <tr><td><code>_top</code></td><td>Opens in full browser window</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ 08 MEDIA ═══ -->
+  <section id="media">
+    <div class="section-tag tag-orange">08 — Images, Audio &amp; Video</div>
+    <h2>Media Elements</h2>
+
+    <div class="code-wrap"><div class="code-label">html — image, audio, video</div>
+<pre><span class="cmt">&lt;!-- Image --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"image.jpg"</span> <span class="attr">alt</span>=<span class="val">"Description"</span> <span class="attr">width</span>=<span class="val">"400"</span> <span class="attr">height</span>=<span class="val">"300"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- Audio --&gt;</span>
+<span class="tag">&lt;audio</span> <span class="attr">controls</span> <span class="attr">autoplay</span> <span class="attr">loop</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"song.mp3"</span> <span class="attr">type</span>=<span class="val">"audio/mpeg"</span><span class="tag">&gt;</span>
+  Your browser does not support audio.
+<span class="tag">&lt;/audio&gt;</span>
+
+<span class="cmt">&lt;!-- Video --&gt;</span>
+<span class="tag">&lt;video</span> <span class="attr">width</span>=<span class="val">"400"</span> <span class="attr">controls</span> <span class="attr">poster</span>=<span class="val">"thumbnail.jpg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"movie.mp4"</span> <span class="attr">type</span>=<span class="val">"video/mp4"</span><span class="tag">&gt;</span>
+  Your browser does not support video.
+<span class="tag">&lt;/video&gt;</span></pre></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><code>&lt;img&gt;</code> attributes</div>
+        <ul class="notes">
+          <li><code>src</code> — path/URL to the image</li>
+          <li><code>alt</code> — alternate text (shown if image fails; <strong>critical for SEO &amp; accessibility</strong>)</li>
+          <li><code>width</code> / <code>height</code> — size in pixels</li>
+          <li><code>loading="lazy"</code> — defer loading until visible (performance)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Audio/Video attributes</div>
+        <ul class="notes">
+          <li><code>controls</code> — show play/pause/volume buttons</li>
+          <li><code>autoplay</code> — play automatically on load</li>
+          <li><code>loop</code> — repeat when finished</li>
+          <li><code>muted</code> — mute audio by default</li>
+          <li><code>poster</code> — (video) thumbnail shown before play</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 09 TABLES ═══ -->
+  <section id="tables">
+    <div class="section-tag tag-orange">09 — Tables</div>
+    <h2>HTML Tables</h2>
+
+    <div class="code-wrap"><div class="code-label">html — complete table</div>
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="val">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;caption&gt;</span>Student Results<span class="tag">&lt;/caption&gt;</span>       <span class="cmt">&lt;!-- table title --&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;</span>   <span class="cmt">&lt;!-- header cell: bold + centered --&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Age<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Grade<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Rahul<span class="tag">&lt;/td&gt;</span>  <span class="cmt">&lt;!-- data cell --&gt;</span>
+      <span class="tag">&lt;td&gt;</span>20<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">colspan</span>=<span class="val">"2"</span><span class="tag">&gt;</span>A+<span class="tag">&lt;/td&gt;</span>   <span class="cmt">&lt;!-- spans 2 columns --&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">rowspan</span>=<span class="val">"2"</span><span class="tag">&gt;</span>Priya<span class="tag">&lt;/td&gt;</span>  <span class="cmt">&lt;!-- spans 2 rows --&gt;</span>
+      <span class="tag">&lt;td&gt;</span>21<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>B<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+  <span class="tag">&lt;tfoot&gt;</span>
+    <span class="tag">&lt;tr&gt;&lt;td</span> <span class="attr">colspan</span>=<span class="val">"3"</span><span class="tag">&gt;</span>Total: 2 students<span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tfoot&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre></div>
+
+    <div class="card">
+      <div class="card-title">Table tags summary</div>
+      <ul class="notes">
+        <li><code>&lt;table&gt;</code> — container for the entire table</li>
+        <li><code>&lt;thead&gt;</code> / <code>&lt;tbody&gt;</code> / <code>&lt;tfoot&gt;</code> — semantic grouping sections</li>
+        <li><code>&lt;tr&gt;</code> — table row</li>
+        <li><code>&lt;th&gt;</code> — table header cell (bold, centered by default)</li>
+        <li><code>&lt;td&gt;</code> — table data cell</li>
+        <li><code>colspan</code> — cell spans N columns horizontally</li>
+        <li><code>rowspan</code> — cell spans N rows vertically</li>
+        <li><code>&lt;caption&gt;</code> — visible title above the table</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 10 FORMS ═══ -->
+  <section id="forms">
+    <div class="section-tag tag-orange">10 — Forms &amp; Inputs</div>
+    <h2>HTML Forms</h2>
+    <p class="section-intro">Used to collect user input and submit it to a server — heavily tested topic.</p>
+
+    <div class="card">
+      <div class="card-title">GET vs POST <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li><strong>GET</strong>: data sent in URL (<code>?name=Arjun&age=28</code>); visible; bookmarkable; limited length; use for search/filter</li>
+        <li><strong>POST</strong>: data sent in request body; not visible in URL; no size limit; secure; use for login, signup, file upload</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap"><div class="code-label">html — complete form with all input types</div>
+<pre><span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"submit.php"</span> <span class="attr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Text inputs --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span>     <span class="attr">name</span>=<span class="val">"username"</span>  <span class="attr">placeholder</span>=<span class="val">"Username"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"password"</span> <span class="attr">name</span>=<span class="val">"password"</span>  <span class="attr">placeholder</span>=<span class="val">"Password"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span>    <span class="attr">name</span>=<span class="val">"email"</span>     <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"number"</span>   <span class="attr">name</span>=<span class="val">"age"</span>       <span class="attr">min</span>=<span class="val">"1"</span> <span class="attr">max</span>=<span class="val">"120"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"tel"</span>      <span class="attr">name</span>=<span class="val">"phone"</span>     <span class="attr">placeholder</span>=<span class="val">"Phone"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"url"</span>      <span class="attr">name</span>=<span class="val">"website"</span>   <span class="attr">placeholder</span>=<span class="val">"Website URL"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Date / Time --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"date"</span>     <span class="attr">name</span>=<span class="val">"dob"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"time"</span>     <span class="attr">name</span>=<span class="val">"meeting"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"datetime-local"</span> <span class="attr">name</span>=<span class="val">"event"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"range"</span>    <span class="attr">name</span>=<span class="val">"volume"</span>   <span class="attr">min</span>=<span class="val">"0"</span> <span class="attr">max</span>=<span class="val">"100"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"color"</span>    <span class="attr">name</span>=<span class="val">"color"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"search"</span>   <span class="attr">name</span>=<span class="val">"q"</span>         <span class="attr">placeholder</span>=<span class="val">"Search..."</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Radio &amp; Checkbox --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"radio"</span>    <span class="attr">name</span>=<span class="val">"gender"</span>   <span class="attr">value</span>=<span class="val">"male"</span><span class="tag">&gt;</span> Male
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"radio"</span>    <span class="attr">name</span>=<span class="val">"gender"</span>   <span class="attr">value</span>=<span class="val">"female"</span><span class="tag">&gt;</span> Female
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"checkbox"</span> <span class="attr">name</span>=<span class="val">"skills"</span>   <span class="attr">value</span>=<span class="val">"html"</span><span class="tag">&gt;</span> HTML
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"checkbox"</span> <span class="attr">name</span>=<span class="val">"skills"</span>   <span class="attr">value</span>=<span class="val">"css"</span><span class="tag">&gt;</span>  CSS
+
+  <span class="cmt">&lt;!-- File &amp; Hidden --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"file"</span>     <span class="attr">name</span>=<span class="val">"avatar"</span>   <span class="attr">accept</span>=<span class="val">"image/*"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"hidden"</span>   <span class="attr">name</span>=<span class="val">"token"</span>    <span class="attr">value</span>=<span class="val">"abc123"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Label (accessibility) --&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Email:<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">id</span>=<span class="val">"email"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Textarea --&gt;</span>
+  <span class="tag">&lt;textarea</span> <span class="attr">rows</span>=<span class="val">"4"</span> <span class="attr">cols</span>=<span class="val">"30"</span> <span class="attr">name</span>=<span class="val">"message"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="cmt">&lt;!-- Dropdown --&gt;</span>
+  <span class="tag">&lt;select</span> <span class="attr">name</span>=<span class="val">"city"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">""</span> <span class="attr">disabled</span> <span class="attr">selected</span><span class="tag">&gt;</span>Select city<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"hyd"</span><span class="tag">&gt;</span>Hyderabad<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"blr"</span><span class="tag">&gt;</span>Bangalore<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;/select&gt;</span>
+
+  <span class="cmt">&lt;!-- Buttons --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"submit"</span>  <span class="attr">value</span>=<span class="val">"Submit"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"reset"</span>   <span class="attr">value</span>=<span class="val">"Reset"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"button"</span><span class="tag">&gt;</span>Click Me<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span></pre></div>
+  </section>
+
+  <!-- ═══ 11 MISC ═══ -->
+  <section id="misc">
+    <div class="section-tag tag-green">11 — iframe, details &amp; Storage</div>
+    <h2>iframe, details &amp; Web Storage</h2>
+
+    <div class="code-wrap"><div class="code-label">html — iframe and details</div>
+<pre><span class="cmt">&lt;!-- iframe — embed another page or YouTube video --&gt;</span>
+<span class="tag">&lt;iframe</span> <span class="attr">src</span>=<span class="val">"https://example.com"</span> <span class="attr">width</span>=<span class="val">"600"</span> <span class="attr">height</span>=<span class="val">"400"</span>
+        <span class="attr">title</span>=<span class="val">"Example"</span> <span class="attr">frameborder</span>=<span class="val">"0"</span><span class="tag">&gt;&lt;/iframe&gt;</span>
+
+<span class="cmt">&lt;!-- YouTube embed --&gt;</span>
+<span class="tag">&lt;iframe</span> <span class="attr">src</span>=<span class="val">"https://www.youtube.com/embed/VIDEO_ID"</span>
+        <span class="attr">width</span>=<span class="val">"560"</span> <span class="attr">height</span>=<span class="val">"315"</span> <span class="attr">allowfullscreen</span><span class="tag">&gt;&lt;/iframe&gt;</span>
+
+<span class="cmt">&lt;!-- details + summary — collapsible content --&gt;</span>
+<span class="tag">&lt;details&gt;</span>
+  <span class="tag">&lt;summary&gt;</span>More Information<span class="tag">&lt;/summary&gt;</span>
+  <span class="tag">&lt;p&gt;</span>This is hidden by default and shown when clicked.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/details&gt;</span></pre></div>
+
+    <h3>localStorage vs sessionStorage</h3>
+    <table class="compare-table">
+      <thead><tr><th>Feature</th><th>sessionStorage</th><th>localStorage</th></tr></thead>
+      <tbody>
+        <tr><td>Lifetime</td><td>Temporary</td><td>Permanent (until cleared)</td></tr>
+        <tr><td>Data stays until</td><td>Browser tab is closed</td><td>Manually deleted</td></tr>
+        <tr><td>Scope</td><td>Only one tab</td><td>All tabs (same browser)</td></tr>
+        <tr><td>Storage limit</td><td>~5MB</td><td>~5–10MB</td></tr>
+        <tr><td>Shared between tabs</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Use case</td><td>Temporary data (login session)</td><td>Long-term preferences, cart data</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-wrap"><div class="code-label">javascript — web storage api</div>
+<pre><span class="cmt">// localStorage</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">'username'</span>, <span class="str">'Arjun'</span>);
+<span class="kw">const</span> user = localStorage.<span class="fn">getItem</span>(<span class="str">'username'</span>);
+localStorage.<span class="fn">removeItem</span>(<span class="str">'username'</span>);
+localStorage.<span class="fn">clear</span>();
+
+<span class="cmt">// sessionStorage (same API)</span>
+sessionStorage.<span class="fn">setItem</span>(<span class="str">'token'</span>, <span class="str">'abc123'</span>);
+<span class="kw">const</span> token = sessionStorage.<span class="fn">getItem</span>(<span class="str">'token'</span>);</pre></div>
+  </section>
+
+  <!-- ════════════════ CSS ════════════════ -->
+
+  <!-- ═══ 12 CSS INTRO ═══ -->
+  <section id="css-intro">
+    <div class="section-tag tag-blue">12 — CSS Introduction</div>
+    <h2>What is CSS &amp; Types</h2>
+    <p class="section-intro">Cascading Style Sheets — controls the visual presentation of HTML.</p>
+
+    <div class="card">
+      <div class="card-title">What is CSS? <span class="badge badge-g">must know</span></div>
+      <ul class="notes">
+        <li>CSS stands for <strong>Cascading Style Sheets</strong></li>
+        <li>Used to style HTML elements — colors, fonts, spacing, layout, animations</li>
+        <li><strong>Cascading</strong>: when multiple styles apply to the same element, a specific order (specificity + cascade) determines which wins</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap"><div class="code-label">html/css — three types of css</div>
+<pre><span class="cmt">&lt;!-- 1. Inline CSS — directly on element; highest specificity --&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="val">"color: red; font-size: 18px;"</span><span class="tag">&gt;</span>Hello<span class="tag">&lt;/p&gt;</span>
+
+<span class="cmt">&lt;!-- 2. Internal CSS — inside &lt;style&gt; in &lt;head&gt; --&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="sel">h1</span> { <span class="prop">color</span>: <span class="css-val">blue</span>; }
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+
+<span class="cmt">&lt;!-- 3. External CSS — separate .css file; best practice --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span></pre></div>
+
+    <table class="compare-table">
+      <thead><tr><th>Type</th><th>Where</th><th>Specificity</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td>Inline</td><td>Inside element attribute</td><td>Highest</td><td>Quick one-off overrides</td></tr>
+        <tr><td>Internal</td><td><code>&lt;style&gt;</code> in <code>&lt;head&gt;</code></td><td>Medium</td><td>Single-page styles</td></tr>
+        <tr><td>External</td><td>Separate .css file</td><td>Normal</td><td>All projects — best practice</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══ 13 SELECTORS ═══ -->
+  <section id="selectors">
+    <div class="section-tag tag-blue">13 — Selectors &amp; Specificity</div>
+    <h2>CSS Selectors &amp; Specificity</h2>
+
+    <div class="code-wrap"><div class="code-label">css — all selector types</div>
+<pre><span class="cmt">/* Universal Selector — targets every element */</span>
+<span class="sel">*</span> { <span class="prop">margin</span>: <span class="css-num">0</span>; <span class="prop">padding</span>: <span class="css-num">0</span>; }
+
+<span class="cmt">/* Element selector */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="css-val">red</span>; }
+
+<span class="cmt">/* Class selector — reusable (dot prefix) */</span>
+<span class="sel">.card</span> { <span class="prop">background</span>: <span class="css-val">white</span>; }
+
+<span class="cmt">/* ID selector — unique (hash prefix) */</span>
+<span class="sel">#header</span> { <span class="prop">text-align</span>: <span class="css-val">center</span>; }
+
+<span class="cmt">/* Group selector — comma separated */</span>
+<span class="sel">h1, h2, p</span> { <span class="prop">font-family</span>: <span class="css-val">Arial</span>; }
+
+<span class="cmt">/* Descendant selector — any child */</span>
+<span class="sel">nav a</span> { <span class="prop">text-decoration</span>: <span class="css-val">none</span>; }
+
+<span class="cmt">/* Direct child selector */</span>
+<span class="sel">ul > li</span> { <span class="prop">color</span>: <span class="css-val">blue</span>; }
+
+<span class="cmt">/* Adjacent sibling — immediately after */</span>
+<span class="sel">h1 + p</span> { <span class="prop">font-size</span>: <span class="css-num">18px</span>; }
+
+<span class="cmt">/* General sibling — all siblings after */</span>
+<span class="sel">h1 ~ p</span> { <span class="prop">color</span>: <span class="css-val">gray</span>; }
+
+<span class="cmt">/* Attribute selector */</span>
+<span class="sel">input[type="text"]</span>       { <span class="prop">border</span>: <span class="css-num">2px</span> <span class="css-val">solid red</span>; }
+<span class="sel">a[href^="https"]</span>         { <span class="prop">color</span>: <span class="css-val">green</span>; }    <span class="cmt">/* starts with */</span>
+<span class="sel">a[href$=".pdf"]</span>          { <span class="prop">color</span>: <span class="css-val">red</span>; }      <span class="cmt">/* ends with */</span>
+<span class="sel">a[href*="google"]</span>        { <span class="prop">color</span>: <span class="css-val">blue</span>; }     <span class="cmt">/* contains */</span></pre></div>
+
+    <h3>CSS Specificity <span style="font-size:13px;font-weight:400;color:var(--text2);">— Which style wins when there's a conflict?</span></h3>
+    <div class="card">
+      <div class="card-title">Specificity hierarchy (highest → lowest) <span class="badge badge-a">frequently asked</span></div>
+      <div class="spec-row"><div class="spec-box spec-inline">Inline style</div><span>→ 1000 points — always wins (except !important)</span></div>
+      <div class="spec-row"><div class="spec-box spec-id">ID selector (#id)</div><span>→ 100 points</span></div>
+      <div class="spec-row"><div class="spec-box spec-class">Class / Attribute / Pseudo-class</div><span>→ 10 points</span></div>
+      <div class="spec-row"><div class="spec-box spec-el">Element / Pseudo-element</div><span>→ 1 point</span></div>
+      <ul class="notes" style="margin-top:10px;">
+        <li><code>!important</code> — overrides everything (avoid; hard to debug)</li>
+        <li>When specificity is equal, the <strong>last rule wins</strong> (cascade)</li>
+        <li>Example: <code>#header .nav a</code> = 100 + 10 + 1 = <strong>111</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 14 COLORS & UNITS ═══ -->
+  <section id="colors">
+    <div class="section-tag tag-blue">14 — Colors &amp; Units</div>
+    <h2>Colors &amp; CSS Units</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Color formats</div>
+        <table class="compare-table" style="margin:0;">
+          <thead><tr><th>Type</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Named</td><td><code>red</code>, <code>blue</code>, <code>coral</code></td></tr>
+            <tr><td>HEX</td><td><code>#ff0000</code></td></tr>
+            <tr><td>RGB</td><td><code>rgb(255, 0, 0)</code></td></tr>
+            <tr><td>RGBA</td><td><code>rgba(255,0,0, 0.5)</code></td></tr>
+            <tr><td>HSL</td><td><code>hsl(0, 100%, 50%)</code></td></tr>
+            <tr><td>HSLA</td><td><code>hsla(0, 100%, 50%, 0.5)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">CSS units</div>
+        <table class="compare-table" style="margin:0;">
+          <thead><tr><th>Unit</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>px</code></td><td>Fixed pixel size</td></tr>
+            <tr><td><code>%</code></td><td>Relative to parent</td></tr>
+            <tr><td><code>em</code></td><td>Relative to parent font-size</td></tr>
+            <tr><td><code>rem</code></td><td>Relative to root font-size (html)</td></tr>
+            <tr><td><code>vw</code></td><td>% of viewport width</td></tr>
+            <tr><td><code>vh</code></td><td>% of viewport height</td></tr>
+            <tr><td><code>auto</code></td><td>Browser calculates</td></tr>
+            <tr><td><code>fr</code></td><td>Fraction unit (CSS Grid)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="highlight-box blue">💡 <strong>rem vs em</strong>: <code>em</code> is relative to the parent element's font-size — can compound in nested elements. <code>rem</code> is always relative to the root <code>&lt;html&gt;</code> font-size — more predictable. Prefer <code>rem</code> for font sizes.</div>
+  </section>
+
+  <!-- ═══ 15 TEXT CSS ═══ -->
+  <section id="text-css">
+    <div class="section-tag tag-blue">15 — Text &amp; Font Styling</div>
+    <h2>Text &amp; Font Properties</h2>
+
+    <div class="code-wrap"><div class="code-label">css — text and font</div>
+<pre><span class="sel">p</span> {
+  <span class="cmt">/* Font */</span>
+  <span class="prop">font-family</span>:   <span class="str">'Courier New', Courier, monospace</span>;
+  <span class="prop">font-size</span>:     <span class="css-num">18px</span>;
+  <span class="prop">font-weight</span>:   <span class="css-val">bold</span>;          <span class="cmt">/* normal, bold, 100–900 */</span>
+  <span class="prop">font-style</span>:    <span class="css-val">italic</span>;        <span class="cmt">/* normal, italic, oblique */</span>
+  <span class="prop">font-variant</span>:  <span class="css-val">small-caps</span>;
+
+  <span class="cmt">/* Color and alignment */</span>
+  <span class="prop">color</span>:         <span class="css-val">red</span>;
+  <span class="prop">text-align</span>:    <span class="css-val">center</span>;        <span class="cmt">/* left, right, center, justify */</span>
+
+  <span class="cmt">/* Decoration and transform */</span>
+  <span class="prop">text-decoration</span>: <span class="css-val">underline</span>;   <span class="cmt">/* none, underline, overline, line-through */</span>
+  <span class="prop">text-transform</span>:  <span class="css-val">uppercase</span>;   <span class="cmt">/* uppercase, lowercase, capitalize, none */</span>
+
+  <span class="cmt">/* Spacing */</span>
+  <span class="prop">line-height</span>:   <span class="css-num">1.6</span>;            <span class="cmt">/* unitless recommended */</span>
+  <span class="prop">letter-spacing</span>:<span class="css-num">2px</span>;
+  <span class="prop">word-spacing</span>:  <span class="css-num">5px</span>;
+  <span class="prop">text-indent</span>:   <span class="css-num">30px</span>;           <span class="cmt">/* first-line indent */</span>
+  <span class="prop">white-space</span>:   <span class="css-val">nowrap</span>;         <span class="cmt">/* prevent text wrapping */</span>
+}
+
+<span class="cmt">/* Link styling */</span>
+<span class="sel">a</span> {
+  <span class="prop">text-decoration</span>: <span class="css-val">none</span>;
+  <span class="prop">text-transform</span>:  <span class="css-val">uppercase</span>;
+  <span class="prop">letter-spacing</span>:  <span class="css-num">3px</span>;
+  <span class="prop">word-spacing</span>:    <span class="css-num">10px</span>;
+}
+
+<span class="cmt">/* Google Fonts — import in &lt;head&gt; */</span>
+<span class="sel">@import</span> url(<span class="str">'https://fonts.googleapis.com/css2?family=Roboto&display=swap'</span>);
+<span class="sel">body</span> { <span class="prop">font-family</span>: <span class="str">'Roboto', sans-serif</span>; }</pre></div>
+  </section>
+
+  <!-- ═══ 16 BACKGROUNDS ═══ -->
+  <section id="backgrounds">
+    <div class="section-tag tag-blue">16 — Backgrounds</div>
+    <h2>CSS Backgrounds</h2>
+
+    <div class="code-wrap"><div class="code-label">css — backgrounds</div>
+<pre><span class="sel">.hero</span> {
+  <span class="prop">background-color</span>:    <span class="css-val">lightblue</span>;
+  <span class="prop">background-image</span>:    url(<span class="str">"bg.jpg"</span>);
+  <span class="prop">background-size</span>:     <span class="css-val">cover</span>;       <span class="cmt">/* cover | contain | 100% | 50px */</span>
+  <span class="prop">background-position</span>: <span class="css-val">center</span>;      <span class="cmt">/* center | top | left 20px top 10px */</span>
+  <span class="prop">background-repeat</span>:   <span class="css-val">no-repeat</span>;   <span class="cmt">/* no-repeat | repeat | repeat-x | repeat-y */</span>
+  <span class="prop">background-attachment</span>:<span class="css-val">fixed</span>;      <span class="cmt">/* scroll | fixed (parallax) | local */</span>
+
+  <span class="cmt">/* Shorthand */</span>
+  <span class="prop">background</span>: url(<span class="str">"bg.jpg"</span>) no-repeat center/cover;
+}
+
+<span class="cmt">/* Gradient backgrounds */</span>
+<span class="sel">.gradient</span> {
+  <span class="prop">background</span>: linear-gradient(<span class="css-val">to right, #ff0000, #0000ff</span>);
+  <span class="prop">background</span>: linear-gradient(<span class="css-num">135deg</span>, <span class="css-val">#667eea 0%, #764ba2 100%</span>);
+  <span class="prop">background</span>: radial-gradient(<span class="css-val">circle, #ff0000, #0000ff</span>);
+}</pre></div>
+  </section>
+
+  <!-- ═══ 17 BOX MODEL ═══ -->
+  <section id="boxmodel">
+    <div class="section-tag tag-blue">17 — Box Model</div>
+    <h2>CSS Box Model</h2>
+    <p class="section-intro">Every HTML element is a rectangular box — the box model is one of the most asked CSS interview topics.</p>
+
+    <div class="box-model">
+      <div class="bm-margin">
+        <span class="bm-label">Margin (outside, transparent)</span>
+        <div class="bm-border">
+          <span class="bm-label">Border</span>
+          <div class="bm-padding">
+            <span class="bm-label">Padding (inside, inherits bg)</span>
+            <div class="bm-content">Content (width × height)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap"><div class="code-label">css — box model properties</div>
+<pre><span class="sel">.box</span> {
+  <span class="prop">width</span>:   <span class="css-num">300px</span>;
+  <span class="prop">height</span>:  <span class="css-num">200px</span>;
+
+  <span class="cmt">/* Padding — inner space between content and border */</span>
+  <span class="prop">padding</span>: <span class="css-num">20px</span>;                          <span class="cmt">/* all sides */</span>
+  <span class="prop">padding</span>: <span class="css-num">10px 20px</span>;                    <span class="cmt">/* top/bottom  left/right */</span>
+  <span class="prop">padding</span>: <span class="css-num">10px 20px 15px 5px</span>;          <span class="cmt">/* top right bottom left */</span>
+  <span class="prop">padding-top</span>: <span class="css-num">10px</span>;
+
+  <span class="cmt">/* Border */</span>
+  <span class="prop">border</span>: <span class="css-num">2px</span> <span class="css-val">solid red</span>;
+  <span class="prop">border-radius</span>: <span class="css-num">8px</span>;                   <span class="cmt">/* rounded corners */</span>
+  <span class="prop">border-radius</span>: <span class="css-num">50%</span>;                    <span class="cmt">/* perfect circle */</span>
+
+  <span class="cmt">/* Margin — outer space between elements */</span>
+  <span class="prop">margin</span>: <span class="css-num">20px</span>;
+  <span class="prop">margin</span>: <span class="css-num">0 auto</span>;                        <span class="cmt">/* center horizontally */</span>
+
+  <span class="cmt">/* box-sizing — CRITICAL to understand */</span>
+  <span class="prop">box-sizing</span>: <span class="css-val">content-box</span>;              <span class="cmt">/* default: width = content only */</span>
+  <span class="prop">box-sizing</span>: <span class="css-val">border-box</span>;               <span class="cmt">/* width includes padding + border */</span>
+}
+
+<span class="cmt">/* Best practice — apply globally */</span>
+<span class="sel">*</span> { <span class="prop">box-sizing</span>: <span class="css-val">border-box</span>; }</pre></div>
+
+    <div class="highlight-box">⚠ <strong>box-sizing: border-box</strong> is a game-changer — with it, <code>width: 300px</code> means the element is exactly 300px wide including padding and border. Without it, padding and border ADD to the width. Always set <code>box-sizing: border-box</code> globally.</div>
+  </section>
+
+  <!-- ═══ 18 DISPLAY ═══ -->
+  <section id="display">
+    <div class="section-tag tag-blue">18 — Display Property</div>
+    <h2>CSS Display Property</h2>
+
+    <table class="compare-table">
+      <thead><tr><th>Value</th><th>Behavior</th><th>width/height settable?</th></tr></thead>
+      <tbody>
+        <tr><td><code>block</code></td><td>Takes full width, starts on new line</td><td>Yes</td></tr>
+        <tr><td><code>inline</code></td><td>Takes only content width, stays in line</td><td>No</td></tr>
+        <tr><td><code>inline-block</code></td><td>Inline flow + box properties (width/height work)</td><td>Yes</td></tr>
+        <tr><td><code>none</code></td><td>Completely hidden — removes from layout</td><td>N/A</td></tr>
+        <tr><td><code>flex</code></td><td>Flexbox container</td><td>Yes</td></tr>
+        <tr><td><code>grid</code></td><td>CSS Grid container</td><td>Yes</td></tr>
+        <tr><td><code>inline-flex</code></td><td>Inline flexbox container</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box blue">💡 <strong>display:none vs visibility:hidden</strong>: <code>display:none</code> removes the element completely from the layout (takes no space). <code>visibility:hidden</code> hides it but it still occupies space.</div>
+  </section>
+
+  <!-- ═══ 19 POSITIONING ═══ -->
+  <section id="positioning">
+    <div class="section-tag tag-purple">19 — Positioning</div>
+    <h2>CSS Positioning</h2>
+
+    <table class="compare-table">
+      <thead><tr><th>Value</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td><code>static</code></td><td>Default — follows normal document flow; top/left/right/bottom have no effect</td></tr>
+        <tr><td><code>relative</code></td><td>Moves from its original position; original space is preserved</td></tr>
+        <tr><td><code>absolute</code></td><td>Removed from flow; positioned relative to nearest positioned ancestor (not static)</td></tr>
+        <tr><td><code>fixed</code></td><td>Stays fixed to viewport; doesn't scroll with page. Use for navbars, back-to-top buttons</td></tr>
+        <tr><td><code>sticky</code></td><td>Acts like relative until scroll threshold, then becomes fixed. Use for sticky headers</td></tr>
+      </tbody>
+    </table>
+
+    <div class="code-wrap"><div class="code-label">css — positioning examples</div>
+<pre><span class="sel">.relative-box</span> {
+  <span class="prop">position</span>: <span class="css-val">relative</span>;
+  <span class="prop">top</span>: <span class="css-num">20px</span>;   <span class="prop">left</span>: <span class="css-num">30px</span>;     <span class="cmt">/* moves from own position */</span>
+}
+
+<span class="sel">.parent</span>    { <span class="prop">position</span>: <span class="css-val">relative</span>; }
+<span class="sel">.absolute-child</span> {
+  <span class="prop">position</span>: <span class="css-val">absolute</span>;
+  <span class="prop">top</span>: <span class="css-num">0</span>;    <span class="prop">right</span>: <span class="css-num">0</span>;          <span class="cmt">/* top-right corner of parent */</span>
+}
+
+<span class="sel">.fixed-navbar</span> {
+  <span class="prop">position</span>: <span class="css-val">fixed</span>;
+  <span class="prop">top</span>: <span class="css-num">0</span>;    <span class="prop">width</span>: <span class="css-num">100%</span>;       <span class="cmt">/* sticks to top of screen */</span>
+}
+
+<span class="sel">.sticky-header</span> {
+  <span class="prop">position</span>: <span class="css-val">sticky</span>;
+  <span class="prop">top</span>: <span class="css-num">0</span>;                        <span class="cmt">/* sticks when scrolled to top */</span>
+}
+
+<span class="cmt">/* z-index — controls stacking order */</span>
+<span class="sel">.modal</span>   { <span class="prop">z-index</span>: <span class="css-num">1000</span>; }
+<span class="sel">.tooltip</span> { <span class="prop">z-index</span>: <span class="css-num">500</span>; }
+
+<span class="cmt">/* overflow — controls content that exceeds container */</span>
+<span class="prop">overflow</span>: <span class="css-val">hidden</span>;    <span class="cmt">/* clip overflow */</span>
+<span class="prop">overflow</span>: <span class="css-val">scroll</span>;    <span class="cmt">/* always show scrollbar */</span>
+<span class="prop">overflow</span>: <span class="css-val">auto</span>;      <span class="cmt">/* show scrollbar only when needed */</span></pre></div>
+  </section>
+
+  <!-- ═══ 20 FLEXBOX ═══ -->
+  <section id="flexbox">
+    <div class="section-tag tag-teal">20 — Flexbox</div>
+    <h2>CSS Flexbox</h2>
+    <p class="section-intro">One-dimensional layout — row OR column. The most used layout tool in modern CSS.</p>
+
+    <div class="code-wrap"><div class="code-label">css — flexbox complete reference</div>
+<pre><span class="cmt">/* ── PARENT (CONTAINER) ── */</span>
+<span class="sel">.parent</span> {
+  <span class="prop">display</span>:           <span class="css-val">flex</span>;
+
+  <span class="cmt">/* Direction */</span>
+  <span class="prop">flex-direction</span>:    <span class="css-val">row</span>;          <span class="cmt">/* row | row-reverse | column | column-reverse */</span>
+  <span class="prop">flex-wrap</span>:         <span class="css-val">wrap</span>;         <span class="cmt">/* nowrap | wrap | wrap-reverse */</span>
+  <span class="prop">flex-flow</span>:         <span class="css-val">row wrap</span>;     <span class="cmt">/* shorthand for direction + wrap */</span>
+
+  <span class="cmt">/* Main axis (horizontal if row, vertical if column) */</span>
+  <span class="prop">justify-content</span>:   <span class="css-val">center</span>;
+  <span class="cmt">/* flex-start | flex-end | center | space-between | space-around | space-evenly */</span>
+
+  <span class="cmt">/* Cross axis (perpendicular to main) */</span>
+  <span class="prop">align-items</span>:       <span class="css-val">center</span>;
+  <span class="cmt">/* flex-start | flex-end | center | stretch | baseline */</span>
+
+  <span class="cmt">/* Multi-line cross axis */</span>
+  <span class="prop">align-content</span>:     <span class="css-val">space-between</span>;
+
+  <span class="prop">gap</span>:               <span class="css-num">20px</span>;         <span class="cmt">/* gap between items */</span>
+  <span class="prop">gap</span>:               <span class="css-num">10px 20px</span>;    <span class="cmt">/* row-gap column-gap */</span>
+}
+
+<span class="cmt">/* ── CHILDREN (ITEMS) ── */</span>
+<span class="sel">.item</span> {
+  <span class="prop">flex-grow</span>:   <span class="css-num">1</span>;   <span class="cmt">/* grow to fill space (0 = don't grow) */</span>
+  <span class="prop">flex-shrink</span>: <span class="css-num">1</span>;   <span class="cmt">/* shrink if needed (0 = don't shrink) */</span>
+  <span class="prop">flex-basis</span>:  <span class="css-num">200px</span>; <span class="cmt">/* initial size before grow/shrink */</span>
+  <span class="prop">flex</span>:        <span class="css-num">1 1 200px</span>; <span class="cmt">/* shorthand: grow shrink basis */</span>
+  <span class="prop">flex</span>:        <span class="css-num">1</span>;       <span class="cmt">/* grow and take equal space */</span>
+
+  <span class="prop">align-self</span>:  <span class="css-val">flex-end</span>; <span class="cmt">/* override container align-items */</span>
+  <span class="prop">order</span>:       <span class="css-num">2</span>;        <span class="cmt">/* change visual order (default 0) */</span>
+}</pre></div>
+  </section>
+
+  <!-- ═══ 21 GRID ═══ -->
+  <section id="grid">
+    <div class="section-tag tag-teal">21 — CSS Grid</div>
+    <h2>CSS Grid</h2>
+    <p class="section-intro">Two-dimensional layout — rows AND columns. Best for page layouts.</p>
+
+    <div class="code-wrap"><div class="code-label">css — grid complete reference</div>
+<pre><span class="cmt">/* ── PARENT (CONTAINER) ── */</span>
+<span class="sel">.parent</span> {
+  <span class="prop">display</span>:                <span class="css-val">grid</span>;
+
+  <span class="cmt">/* Define columns */</span>
+  <span class="prop">grid-template-columns</span>:  <span class="css-val">repeat(3, 1fr)</span>;       <span class="cmt">/* 3 equal columns */</span>
+  <span class="prop">grid-template-columns</span>:  <span class="css-num">200px 1fr 2fr</span>;       <span class="cmt">/* fixed + flexible */</span>
+  <span class="prop">grid-template-columns</span>:  <span class="css-val">repeat(auto-fill, minmax(200px, 1fr))</span>; <span class="cmt">/* responsive */</span>
+
+  <span class="cmt">/* Define rows */</span>
+  <span class="prop">grid-template-rows</span>:     <span class="css-val">100px auto 100px</span>;
+
+  <span class="cmt">/* Gap between cells */</span>
+  <span class="prop">gap</span>:                    <span class="css-num">20px</span>;
+  <span class="prop">column-gap</span>:             <span class="css-num">20px</span>;
+  <span class="prop">row-gap</span>:                <span class="css-num">10px</span>;
+
+  <span class="cmt">/* Alignment */</span>
+  <span class="prop">justify-items</span>:  <span class="css-val">center</span>;    <span class="cmt">/* align cells horizontally */</span>
+  <span class="prop">align-items</span>:    <span class="css-val">center</span>;    <span class="cmt">/* align cells vertically */</span>
+  <span class="prop">place-items</span>:    <span class="css-val">center</span>;    <span class="cmt">/* shorthand: align + justify */</span>
+}
+
+<span class="cmt">/* ── CHILDREN (ITEMS) ── */</span>
+<span class="sel">.item-large</span> {
+  <span class="prop">grid-column</span>: <span class="css-num">1 / 3</span>;      <span class="cmt">/* span from line 1 to line 3 (2 columns) */</span>
+  <span class="prop">grid-column</span>: <span class="css-num">1 / -1</span>;     <span class="cmt">/* span all columns */</span>
+  <span class="prop">grid-column</span>: <span class="css-val">span 2</span>;     <span class="cmt">/* span 2 columns from current position */</span>
+  <span class="prop">grid-row</span>:    <span class="css-num">1 / 3</span>;      <span class="cmt">/* span 2 rows */</span>
+}
+
+<span class="cmt">/* Named grid areas */</span>
+<span class="sel">.layout</span> {
+  <span class="prop">display</span>: <span class="css-val">grid</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header  header"</span>
+    <span class="str">"sidebar main"</span>
+    <span class="str">"footer  footer"</span>;
+  <span class="prop">grid-template-columns</span>: <span class="css-num">200px 1fr</span>;
+}
+<span class="sel">.header</span>  { <span class="prop">grid-area</span>: <span class="css-val">header</span>; }
+<span class="sel">.sidebar</span> { <span class="prop">grid-area</span>: <span class="css-val">sidebar</span>; }
+<span class="sel">.main</span>    { <span class="prop">grid-area</span>: <span class="css-val">main</span>; }
+<span class="sel">.footer</span>  { <span class="prop">grid-area</span>: <span class="css-val">footer</span>; }</pre></div>
+
+    <div class="highlight-box teal">💡 <strong>Flexbox vs Grid</strong>: Use <strong>Flexbox</strong> for 1D layouts (a row of buttons, a nav bar). Use <strong>Grid</strong> for 2D layouts (full page layout, card grids). They can be combined — Grid for the page, Flexbox for components inside.</div>
+  </section>
+
+  <!-- ═══ 22 RESPONSIVE ═══ -->
+  <section id="responsive">
+    <div class="section-tag tag-teal">22 — Responsive Design</div>
+    <h2>Responsive Design &amp; Media Queries</h2>
+    <p class="section-intro">Make websites work on all screen sizes — a must for every front-end interview.</p>
+
+    <div class="code-wrap"><div class="code-label">css — media queries</div>
+<pre><span class="cmt">/* Mobile first approach (recommended) */</span>
+<span class="cmt">/* Default styles are mobile */</span>
+<span class="sel">.container</span> { <span class="prop">flex-direction</span>: <span class="css-val">column</span>; }
+
+<span class="cmt">/* Tablet and above */</span>
+<span class="sel">@media</span> (min-width: <span class="css-num">768px</span>) {
+  <span class="sel">.container</span> { <span class="prop">flex-direction</span>: <span class="css-val">row</span>; }
+}
+
+<span class="cmt">/* Desktop and above */</span>
+<span class="sel">@media</span> (min-width: <span class="css-num">1024px</span>) {
+  <span class="sel">.container</span> { <span class="prop">max-width</span>: <span class="css-num">1200px</span>; <span class="prop">margin</span>: <span class="css-val">0 auto</span>; }
+}
+
+<span class="cmt">/* Standard breakpoints */</span>
+<span class="sel">@media</span> (max-width: <span class="css-num">576px</span>)  { } <span class="cmt">/* Mobile    (&lt;576px)  */</span>
+<span class="sel">@media</span> (max-width: <span class="css-num">768px</span>)  { } <span class="cmt">/* Tablet    (&lt;768px)  */</span>
+<span class="sel">@media</span> (max-width: <span class="css-num">992px</span>)  { } <span class="cmt">/* Laptop    (&lt;992px)  */</span>
+<span class="sel">@media</span> (min-width: <span class="css-num">1200px</span>) { } <span class="cmt">/* Desktop   (&gt;1200px) */</span>
+
+<span class="cmt">/* Dark mode media query */</span>
+<span class="sel">@media</span> (prefers-color-scheme: dark) {
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="css-val">#000</span>; <span class="prop">color</span>: <span class="css-val">#fff</span>; }
+}
+
+<span class="cmt">/* Print styles */</span>
+<span class="sel">@media print</span> {
+  <span class="sel">.nav, .ads</span> { <span class="prop">display</span>: <span class="css-val">none</span>; }
+}</pre></div>
+
+    <div class="card">
+      <div class="card-title">Responsive design techniques</div>
+      <ul class="notes">
+        <li><strong>Viewport meta tag</strong> — always include: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></li>
+        <li><strong>Fluid images</strong> — <code>img { max-width: 100%; height: auto; }</code></li>
+        <li><strong>Flexible units</strong> — use <code>%</code>, <code>rem</code>, <code>vw/vh</code> instead of fixed <code>px</code></li>
+        <li><strong>Mobile-first</strong> — design for mobile, then scale up with min-width media queries</li>
+        <li><strong>CSS Grid / Flexbox</strong> — naturally responsive layout systems</li>
+        <li><strong>auto-fill + minmax</strong> — <code>grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))</code> — responsive without media queries</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 23 PSEUDO ═══ -->
+  <section id="pseudo">
+    <div class="section-tag tag-purple">23 — Pseudo-classes &amp; Elements</div>
+    <h2>Pseudo-classes &amp; Pseudo-elements</h2>
+
+    <div class="code-wrap"><div class="code-label">css — pseudo-classes (state)</div>
+<pre><span class="cmt">/* Link states */</span>
+<span class="sel">a:link</span>    { <span class="prop">color</span>: <span class="css-val">blue</span>;   }  <span class="cmt">/* unvisited */</span>
+<span class="sel">a:visited</span> { <span class="prop">color</span>: <span class="css-val">purple</span>; }  <span class="cmt">/* visited */</span>
+<span class="sel">a:hover</span>   { <span class="prop">color</span>: <span class="css-val">red</span>;    }  <span class="cmt">/* mouse over */</span>
+<span class="sel">a:active</span>  { <span class="prop">color</span>: <span class="css-val">orange</span>; }  <span class="cmt">/* being clicked */</span>
+<span class="sel">a:focus</span>   { <span class="prop">outline</span>: <span class="css-num">2px</span> <span class="css-val">solid blue</span>; } <span class="cmt">/* keyboard focus */</span>
+
+<span class="cmt">/* Structural pseudo-classes */</span>
+<span class="sel">li:first-child</span>    { <span class="prop">color</span>: <span class="css-val">red</span>; }     <span class="cmt">/* first child */</span>
+<span class="sel">li:last-child</span>     { <span class="prop">color</span>: <span class="css-val">blue</span>; }    <span class="cmt">/* last child */</span>
+<span class="sel">li:nth-child(2)</span>   { <span class="prop">color</span>: <span class="css-val">green</span>; }  <span class="cmt">/* 2nd child */</span>
+<span class="sel">li:nth-child(odd)</span> { <span class="prop">background</span>: <span class="css-val">#f0f0f0</span>; } <span class="cmt">/* alternating rows */</span>
+<span class="sel">li:nth-child(3n)</span>  { <span class="prop">color</span>: <span class="css-val">purple</span>; } <span class="cmt">/* every 3rd child */</span>
+<span class="sel">p:not(.special)</span>  { <span class="prop">color</span>: <span class="css-val">gray</span>; }   <span class="cmt">/* all p except .special */</span>
+
+<span class="cmt">/* Form states */</span>
+<span class="sel">input:focus</span>    { <span class="prop">border-color</span>: <span class="css-val">blue</span>; }
+<span class="sel">input:disabled</span> { <span class="prop">opacity</span>: <span class="css-num">0.5</span>; }
+<span class="sel">input:checked</span>  { <span class="prop">accent-color</span>: <span class="css-val">green</span>; }
+<span class="sel">input:valid</span>    { <span class="prop">border-color</span>: <span class="css-val">green</span>; }
+<span class="sel">input:invalid</span>  { <span class="prop">border-color</span>: <span class="css-val">red</span>; }</pre></div>
+
+    <div class="code-wrap"><div class="code-label">css — pseudo-elements (styling parts)</div>
+<pre><span class="cmt">/* ::before and ::after — inject content */</span>
+<span class="sel">.button::before</span> {
+  <span class="prop">content</span>: <span class="str">"→ "</span>;
+  <span class="prop">color</span>: <span class="css-val">blue</span>;
+}
+<span class="sel">.button::after</span> {
+  <span class="prop">content</span>: <span class="str">""</span>;       <span class="cmt">/* empty string needed — required */</span>
+  <span class="prop">display</span>: <span class="css-val">block</span>;
+  <span class="prop">width</span>: <span class="css-num">100%</span>;
+  <span class="prop">height</span>: <span class="css-num">2px</span>;
+  <span class="prop">background</span>: <span class="css-val">blue</span>;
+}
+
+<span class="cmt">/* ::first-letter and ::first-line */</span>
+<span class="sel">p::first-letter</span> { <span class="prop">font-size</span>: <span class="css-num">2em</span>; <span class="prop">float</span>: <span class="css-val">left</span>; }
+<span class="sel">p::first-line</span>   { <span class="prop">font-weight</span>: <span class="css-val">bold</span>; }
+
+<span class="cmt">/* ::placeholder — style input placeholder text */</span>
+<span class="sel">input::placeholder</span> { <span class="prop">color</span>: <span class="css-val">gray</span>; <span class="prop">font-style</span>: <span class="css-val">italic</span>; }
+
+<span class="cmt">/* ::selection — style highlighted text */</span>
+<span class="sel">::selection</span> { <span class="prop">background</span>: <span class="css-val">yellow</span>; <span class="prop">color</span>: <span class="css-val">black</span>; }</pre></div>
+
+    <div class="highlight-box blue">💡 <strong>Pseudo-class vs Pseudo-element</strong>: Pseudo-classes (<code>:hover</code>, <code>:nth-child</code>) select elements in a certain <em>state</em>. Pseudo-elements (<code>::before</code>, <code>::after</code>) style a specific <em>part</em> of an element or inject virtual content.</div>
+  </section>
+
+  <!-- ═══ 24 TRANSITIONS ═══ -->
+  <section id="transitions">
+    <div class="section-tag tag-purple">24 — Transitions &amp; Animations</div>
+    <h2>Transitions &amp; Animations</h2>
+
+    <div class="code-wrap"><div class="code-label">css — transitions</div>
+<pre><span class="cmt">/* Transition — smooth change between two states */</span>
+<span class="sel">.button</span> {
+  <span class="prop">background</span>:  <span class="css-val">blue</span>;
+  <span class="prop">transition</span>:  <span class="css-val">background 0.3s ease</span>;    <span class="cmt">/* property duration timing */</span>
+  <span class="prop">transition</span>:  <span class="css-val">all 0.3s ease-in-out</span>;    <span class="cmt">/* all properties */</span>
+  <span class="prop">transition</span>:  <span class="css-val">color 0.2s, transform 0.3s</span>; <span class="cmt">/* multiple */</span>
+}
+<span class="sel">.button:hover</span> {
+  <span class="prop">background</span>:  <span class="css-val">darkblue</span>;
+  <span class="prop">transform</span>:   <span class="css-val">scale(1.05)</span>;
+}
+
+<span class="cmt">/* Timing functions */</span>
+<span class="css-val">ease</span>         <span class="cmt">/* slow start, fast middle, slow end (default) */</span>
+<span class="css-val">linear</span>       <span class="cmt">/* constant speed */</span>
+<span class="css-val">ease-in</span>      <span class="cmt">/* slow start */</span>
+<span class="css-val">ease-out</span>     <span class="cmt">/* slow end */</span>
+<span class="css-val">ease-in-out</span>  <span class="cmt">/* slow start and end */</span></pre></div>
+
+    <div class="code-wrap"><div class="code-label">css — transform</div>
+<pre><span class="sel">.box</span> {
+  <span class="prop">transform</span>: <span class="fn">translate</span>(<span class="css-num">50px, 20px</span>);   <span class="cmt">/* move */</span>
+  <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="css-num">45deg</span>);           <span class="cmt">/* rotate */</span>
+  <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="css-num">1.5</span>);              <span class="cmt">/* scale up 1.5x */</span>
+  <span class="prop">transform</span>: <span class="fn">scaleX</span>(<span class="css-num">-1</span>);             <span class="cmt">/* mirror horizontally */</span>
+  <span class="prop">transform</span>: <span class="fn">skew</span>(<span class="css-num">10deg, 5deg</span>);      <span class="cmt">/* skew */</span>
+  <span class="prop">transform</span>: <span class="fn">translate</span>(<span class="css-num">50px</span>) <span class="fn">rotate</span>(<span class="css-num">45deg</span>) <span class="fn">scale</span>(<span class="css-num">1.2</span>); <span class="cmt">/* chain */</span>
+}</pre></div>
+
+    <div class="code-wrap"><div class="code-label">css — keyframe animations</div>
+<pre><span class="cmt">/* Define animation */</span>
+<span class="sel">@keyframes</span> slideIn {
+  <span class="css-num">0%</span>   { <span class="prop">opacity</span>: <span class="css-num">0</span>; <span class="prop">transform</span>: <span class="fn">translateX</span>(<span class="css-num">-100px</span>); }
+  <span class="css-num">100%</span> { <span class="prop">opacity</span>: <span class="css-num">1</span>; <span class="prop">transform</span>: <span class="fn">translateX</span>(<span class="css-num">0</span>); }
+}
+
+<span class="sel">@keyframes</span> pulse {
+  <span class="css-num">0%, 100%</span> { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="css-num">1</span>); }
+  <span class="css-num">50%</span>      { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="css-num">1.1</span>); }
+}
+
+<span class="cmt">/* Apply animation */</span>
+<span class="sel">.box</span> {
+  <span class="prop">animation-name</span>:            <span class="css-val">slideIn</span>;
+  <span class="prop">animation-duration</span>:        <span class="css-num">0.5s</span>;
+  <span class="prop">animation-timing-function</span>: <span class="css-val">ease-in-out</span>;
+  <span class="prop">animation-delay</span>:           <span class="css-num">0.2s</span>;
+  <span class="prop">animation-iteration-count</span>: <span class="css-val">infinite</span>;  <span class="cmt">/* or a number */</span>
+  <span class="prop">animation-direction</span>:       <span class="css-val">alternate</span>;  <span class="cmt">/* normal | reverse | alternate */</span>
+  <span class="prop">animation-fill-mode</span>:       <span class="css-val">forwards</span>;   <span class="cmt">/* keep end state */</span>
+
+  <span class="cmt">/* Shorthand */</span>
+  <span class="prop">animation</span>: slideIn <span class="css-num">0.5s</span> ease-in-out <span class="css-num">0.2s</span> <span class="css-val">forwards</span>;
+}</pre></div>
+  </section>
+
+  <!-- ═══ 25 CSS VARIABLES ═══ -->
+  <section id="variables">
+    <div class="section-tag tag-purple">25 — CSS Variables</div>
+    <h2>CSS Custom Properties (Variables)</h2>
+
+    <div class="code-wrap"><div class="code-label">css — css variables</div>
+<pre><span class="cmt">/* Define variables in :root (globally accessible) */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--primary-color</span>:  <span class="css-val">#4a9eff</span>;
+  <span class="prop">--secondary-color</span>:<span class="css-val">#a78bfa</span>;
+  <span class="prop">--font-size-base</span>: <span class="css-num">16px</span>;
+  <span class="prop">--spacing-md</span>:     <span class="css-num">1rem</span>;
+  <span class="prop">--border-radius</span>:  <span class="css-num">8px</span>;
+}
+
+<span class="cmt">/* Use variables with var() */</span>
+<span class="sel">.button</span> {
+  <span class="prop">background</span>:    <span class="fn">var</span>(<span class="prop">--primary-color</span>);
+  <span class="prop">padding</span>:       <span class="fn">var</span>(<span class="prop">--spacing-md</span>);
+  <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="prop">--border-radius</span>);
+  <span class="prop">font-size</span>:     <span class="fn">var</span>(<span class="prop">--font-size-base</span>);
+}
+
+<span class="cmt">/* Fallback value */</span>
+<span class="sel">.text</span> { <span class="prop">color</span>: <span class="fn">var</span>(<span class="prop">--text-color</span>, <span class="css-val">black</span>); }
+
+<span class="cmt">/* Override variables in a scope */</span>
+<span class="sel">.dark-theme</span> {
+  <span class="prop">--primary-color</span>: <span class="css-val">#1a1a2e</span>;
+}
+
+<span class="cmt">/* Dynamic theming with JS */</span>
+<span class="cmt">/* document.documentElement.style.setProperty('--primary-color', '#ff0000') */</span></pre></div>
+  </section>
+
+  <!-- ═══ 26 HOT QS ═══ -->
+  <section id="hotqs">
+    <div class="section-tag tag-red">26 — Hot Interview Qs</div>
+    <h2>Hot Interview Questions</h2>
+    <p class="section-intro">The most commonly asked HTML &amp; CSS questions — review before every interview.</p>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between <code>div</code> and <code>span</code>?</div>
+      <ul class="notes">
+        <li><code>&lt;div&gt;</code> is a <strong>block-level</strong> element — takes full width, starts on a new line. Used for layout and grouping large sections.</li>
+        <li><code>&lt;span&gt;</code> is an <strong>inline</strong> element — takes only content width, stays in text flow. Used for styling small pieces of text.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between <code>class</code> and <code>id</code>?</div>
+      <ul class="notes">
+        <li><code>id</code>: <strong>unique</strong> — only one element per page should have a given id. Selector: <code>#name</code>. Higher specificity.</li>
+        <li><code>class</code>: <strong>reusable</strong> — multiple elements can share a class. Selector: <code>.name</code>. Lower specificity.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the CSS Box Model?</div>
+      <ul class="notes">
+        <li>Every element is a rectangular box with 4 layers: <strong>Content → Padding → Border → Margin</strong></li>
+        <li><code>box-sizing: content-box</code> (default): width = content only. Padding and border added on top.</li>
+        <li><code>box-sizing: border-box</code>: width includes padding and border. Predictable layout — always use this.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between Flexbox and Grid?</div>
+      <ul class="notes">
+        <li><strong>Flexbox</strong>: <strong>1-dimensional</strong> — layout in one direction (row or column). Best for navbars, card rows, centering.</li>
+        <li><strong>CSS Grid</strong>: <strong>2-dimensional</strong> — layout in rows AND columns simultaneously. Best for page layouts, image galleries.</li>
+        <li>They complement each other — use Grid for outer layout, Flexbox for inner components.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is CSS Specificity?</div>
+      <ul class="notes">
+        <li>The algorithm that determines which CSS rule wins when multiple rules target the same element</li>
+        <li>Priority: <strong>Inline &gt; ID (#) &gt; Class/Attribute (.) &gt; Element (tag)</strong></li>
+        <li><code>!important</code> overrides everything — use sparingly</li>
+        <li>When specificity is equal, the <strong>last declared rule wins</strong> (cascade)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between <code>position: absolute</code> and <code>position: fixed</code>?</div>
+      <ul class="notes">
+        <li><code>absolute</code>: positioned relative to the <strong>nearest positioned ancestor</strong>. Scrolls with the page.</li>
+        <li><code>fixed</code>: positioned relative to the <strong>viewport</strong>. Stays in place when the page scrolls.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What are semantic HTML tags and why do they matter?</div>
+      <ul class="notes">
+        <li>Tags that clearly describe their content's meaning: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code></li>
+        <li>Benefits: better <strong>SEO</strong> (search engines understand structure), better <strong>accessibility</strong> (screen readers navigate landmarks), better code readability</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: How do you center an element in CSS?</div>
+      <div class="code-wrap"><div class="code-label">css — centering techniques</div>
+<pre><span class="cmt">/* Method 1: Flexbox (most common) */</span>
+<span class="sel">.parent</span> { <span class="prop">display</span>: <span class="css-val">flex</span>; <span class="prop">justify-content</span>: <span class="css-val">center</span>; <span class="prop">align-items</span>: <span class="css-val">center</span>; }
+
+<span class="cmt">/* Method 2: Grid */</span>
+<span class="sel">.parent</span> { <span class="prop">display</span>: <span class="css-val">grid</span>; <span class="prop">place-items</span>: <span class="css-val">center</span>; }
+
+<span class="cmt">/* Method 3: Margin auto (horizontal only, block element) */</span>
+<span class="sel">.box</span> { <span class="prop">margin</span>: <span class="css-val">0 auto</span>; <span class="prop">width</span>: <span class="css-num">300px</span>; }
+
+<span class="cmt">/* Method 4: Absolute + transform */</span>
+<span class="sel">.box</span> { <span class="prop">position</span>: <span class="css-val">absolute</span>; <span class="prop">top</span>: <span class="css-num">50%</span>; <span class="prop">left</span>: <span class="css-num">50%</span>; <span class="prop">transform</span>: <span class="fn">translate</span>(<span class="css-num">-50%, -50%</span>); }</pre></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between <code>transition</code> and <code>animation</code>?</div>
+      <ul class="notes">
+        <li><strong>Transition</strong>: smooth change between two states (start ↔ end); triggered by a state change like <code>:hover</code>. Simple, 2-keyframe only.</li>
+        <li><strong>Animation</strong>: defined with <code>@keyframes</code>; can have many steps; can loop, alternate, and run automatically without user interaction.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between <code>em</code> and <code>rem</code>?</div>
+      <ul class="notes">
+        <li><code>em</code>: relative to the <strong>parent element's</strong> font-size. In nested elements it compounds: parent 16px, child 2em = 32px, grandchild 2em = 64px.</li>
+        <li><code>rem</code>: relative to the <strong>root (html) element's</strong> font-size. Always predictable — doesn't compound. Preferred for font sizes.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What are HTML5 new features?</div>
+      <ul class="notes">
+        <li><strong>Semantic tags</strong>: <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code></li>
+        <li><strong>Native audio &amp; video</strong>: <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> without Flash</li>
+        <li><strong>Canvas &amp; SVG</strong>: drawing graphics in the browser</li>
+        <li><strong>Web Storage</strong>: localStorage and sessionStorage</li>
+        <li><strong>Better form controls</strong>: type=email, date, range, color, search</li>
+        <li><strong>Drag &amp; Drop API</strong>: native browser drag-and-drop</li>
+        <li><strong>Geolocation API</strong>: access user location</li>
+        <li><strong>Offline support</strong>: Service Workers and Web App Manifest</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box green">✅ Pro tip: When asked about layout, always mention both Flexbox and Grid and explain when you'd choose each. When asked about accessibility, mention semantic tags, alt text on images, and label elements on forms — it shows you write production-quality HTML.</div>
+  </section>
+
+</main>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const links = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.getAttribute('id');
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { threshold: 0.25 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
